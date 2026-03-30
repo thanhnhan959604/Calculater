@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="calc_orange">#FF6E40</color>
+    <color name="calc_text_history">#757575</color>
+    <color name="calc_divider">#E0E0E0</color>
+    <color name="calc_highlight">#66FF6E40</color>
+    <color name="calc_grey_keys">#F0F0F0</color>
+    <color name="top_text_color">#808080</color>
+
+</resources>

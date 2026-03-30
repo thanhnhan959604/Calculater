@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:paddingHorizontal="16dp">
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/black" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="BMI"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:id="@+id/btn_weight_unit_picker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cân nặng"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/calc_text_history" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/area_input_weight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="end"
+                    android:orientation="vertical"
+                    android:clickable="true">
+                    <TextView
+                        android:id="@+id/tv_weight_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/calc_orange"
+                        android:textSize="45sp" />
+                    <TextView
+                        android:id="@+id/tv_weight_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kilôgam"
+                        android:textColor="@color/calc_text_history"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="25dp" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:id="@+id/btn_height_unit_picker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chiều cao"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/calc_text_history" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/area_input_height"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="end"
+                    android:orientation="vertical"
+                    android:clickable="true">
+                    <TextView
+                        android:id="@+id/tv_height_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/black"
+                        android:textSize="45sp" />
+                    <TextView
+                        android:id="@+id/tv_height_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Xentimét"
+                        android:textColor="@color/calc_text_history"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/layout_result_card"
+                layout="@layout/layout_bmi_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/calc_divider" />
+
+    <LinearLayout
+        android:id="@+id/layout_keypad"
+        android:layout_width="match_parent"
+        android:layout_height="420dp"
+        android:background="@color/white"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <GridLayout
+            android:id="@+id/grid_numbers"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="3"
+            android:columnCount="3"
+            android:rowCount="4">
+
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="7" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="8" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="9" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="4" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="5" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="6" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="1" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="2" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="3" />
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="0" />
+            <com.google.android.material.button.MaterialButton style="@style/BmiButtonStyle" android:layout_rowWeight="1" android:layout_columnWeight="1" android:text="," />
+        </GridLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:orientation="vertical">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ac"
+                style="@style/BmiButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="AC"
+                android:textColor="@color/calc_orange"
+                app:backgroundTint="@color/calc_grey_keys" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_del"
+                style="@style/BmiButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:backgroundTint="@color/calc_grey_keys"
+                app:icon="@android:drawable/ic_input_delete"
+                app:iconGravity="textStart"
+                app:iconSize="28dp"
+                app:iconTint="@color/calc_orange" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_go"
+                style="@style/BmiButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="GO"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/calc_orange" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
